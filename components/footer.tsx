@@ -48,8 +48,8 @@ export function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-wide text-foreground">Contact</h3>
             <ul className="mt-4 space-y-2">
               <li>
-                <a href="mailto:jessy@adventuretherapy.com" className="text-sm text-foreground/70 hover:text-foreground break-all sm:break-normal">
-                  jessy@adventuretherapy.com
+                <a href="mailto:jessy@adventuretherapy.co" className="text-sm text-foreground/70 hover:text-foreground break-all sm:break-normal">
+                  jessy@adventuretherapy.co
                 </a>
               </li>
               <li>
