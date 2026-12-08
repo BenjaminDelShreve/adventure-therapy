@@ -5,6 +5,7 @@ import { Programs } from "@/components/programs"
 import { AdventureExample } from "@/components/adventure-example"
 import { OurApproach } from "@/components/our-approach"
 import { CallToAction } from "@/components/call-to-action"
+import { SupportFoundation } from "@/components/support-foundation"
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <AdventureExample />
       <OurApproach />
       <CallToAction />
+      <SupportFoundation />
     </>
   )
 }
