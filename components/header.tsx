@@ -65,17 +65,36 @@ export function Header() {
           >
             About Us
           </Link>
-        </nav>
-        <Link href="/apply">
-          <Button
-            className={`bg-at-orange text-at-dark-green hover:bg-at-orange/90 shadow-md hover:shadow-lg border-2 border-at-orange font-semibold transition-shadow duration-200 ${
-              pathname === "/apply" ? "ring-2 ring-at-dark-green ring-offset-2" : ""
+          <Link
+            href="/scholarshipfoundation"
+            className={`text-sm font-medium transition-all duration-200 ease-in-out hover:text-foreground hover:translate-y-[-1px] focus-visible:translate-y-[-1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 rounded-sm ${
+              pathname === "/scholarshipfoundation" ? "text-foreground font-semibold" : "text-foreground/80"
             }`}
-            aria-current={pathname === "/apply" ? "page" : undefined}
+            aria-current={pathname === "/scholarshipfoundation" ? "page" : undefined}
           >
-            Apply
-          </Button>
-        </Link>
+            Foundation
+          </Link>
+        </nav>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link href="/scholarshipfoundation#donate" className="hidden sm:block">
+            <Button
+              variant="outline"
+              className="border-2 border-at-dark-green bg-transparent text-at-dark-green hover:bg-at-dark-green hover:text-white font-semibold"
+            >
+              Donate
+            </Button>
+          </Link>
+          <Link href="/apply">
+            <Button
+              className={`bg-at-orange text-at-dark-green hover:bg-at-orange/90 shadow-md hover:shadow-lg border-2 border-at-orange font-semibold transition-shadow duration-200 ${
+                pathname === "/apply" ? "ring-2 ring-at-dark-green ring-offset-2" : ""
+              }`}
+              aria-current={pathname === "/apply" ? "page" : undefined}
+            >
+              Apply
+            </Button>
+          </Link>
+        </div>
       </div>
     </header>
   )

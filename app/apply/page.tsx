@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -126,8 +127,11 @@ export default function ApplyPage() {
                 <strong>What this is not:</strong> A guarantee of acceptance or participation.
               </p>
               <p className="text-pretty text-base leading-relaxed text-foreground/80">
-                All information provided is confidential and treated with respect. This form typically takes 10–15
-                minutes to complete.
+                All information provided is confidential and treated with respect (see our{" "}
+                <Link href="/privacy" className="font-semibold text-at-blue underline underline-offset-2">
+                  Privacy Policy
+                </Link>
+                ). This form typically takes 10–15 minutes to complete.
               </p>
             </div>
 
