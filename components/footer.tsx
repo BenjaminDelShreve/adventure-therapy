@@ -43,6 +43,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/#programs" className={linkClass}>
+                  Survivors
+                </Link>
+              </li>
+              <li>
                 <Link href="/apply" className={linkClass}>
                   Apply
                 </Link>
