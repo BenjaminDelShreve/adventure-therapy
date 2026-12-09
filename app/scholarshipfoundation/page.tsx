@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { NewsletterSignup, PrivacyNote } from "@/components/newsletter-signup"
-import { FOUNDATION_EIN } from "@/lib/giving"
+import { FOUNDATION_EIN, FOUNDATION_MAILING_ADDRESS } from "@/lib/giving"
 import { DonateWidget } from "./donate-widget"
 
 export const metadata: Metadata = {
@@ -67,7 +67,7 @@ const waysToGive = [
   },
   {
     title: "Give by check",
-    body: "Payable to Adventure Therapy Scholarship Foundation.\n848 Lynn Drive\nPea Ridge, AR 72751",
+    body: `Payable to Adventure Therapy Scholarship Foundation.\n${FOUNDATION_MAILING_ADDRESS.street}\n${FOUNDATION_MAILING_ADDRESS.cityStateZip}`,
   },
   {
     title: "Give in honor or memory",
@@ -79,8 +79,12 @@ const waysToGive = [
   },
 ]
 
-/** PLACEHOLDER: replace with partner logos when available. */
-const partnerLogos = ["[Partner logo]", "[Partner logo]", "[Partner logo]", "[Partner logo]"]
+/**
+ * Founding partners. Until a partner is confirmed, leave the slot as `null` and it shows "Announcing Soon!".
+ * To add one, put the logo in /public/images/scholarshipfoundation/ and replace a `null` with
+ * { name: "Partner name", logo: "/images/scholarshipfoundation/partner.png", href: "https://..." }.
+ */
+const partnerLogos: ({ name: string; logo: string; href?: string } | null)[] = [null, null, null, null]
 
 const testimonials = [
   { quote: "I saw determination, love, compassion, and pure grit. That was something my heart truly needed.", by: "Cass K., Heroes Cohort" },
@@ -89,27 +93,40 @@ const testimonials = [
 ]
 
 /**
- * PLACEHOLDERS: fill in names and bios. To add a headshot, put the photo in
+ * Board seats. A seat with no `name` shows "Announcing Soon!" with the Adventure Therapy mark.
+ * To fill a seat, add `name` (and optionally `bio`). To add a headshot, put the photo in
  * /public/images/scholarshipfoundation/ and set `photo` to its path.
  */
-const board: { name: string; role: string; bio: string; photo?: string }[] = [
-  { name: "[Name]", role: "President", bio: "[1–2 sentence bio]" },
-  { name: "Stu Rowland", role: "Vice President", bio: "[1–2 sentence bio]" },
-  { name: "Stefanie Rowland", role: "Secretary", bio: "[1–2 sentence bio]" },
-  { name: "[Name]", role: "Treasurer", bio: "[1–2 sentence bio]" },
-  { name: "[Name]", role: "Director at Large", bio: "[1–2 sentence bio]" },
-  { name: "[Name]", role: "Director at Large", bio: "[1–2 sentence bio]" },
-  { name: "Chris Davis", role: "Co-Founder", bio: "[Army Guard veteran, firefighter/paramedic — 1–2 sentence bio]" },
-  { name: "Jessy Davis", role: "Co-Founder", bio: "[Army Guard veteran, EMR, endurance athlete — 1–2 sentence bio]" },
+const board: { name?: string; role: string; bio?: string; photo?: string }[] = [
+  { role: "President" },
+  { name: "Stu Rowland", role: "Vice President" },
+  { name: "Stefanie Rowland", role: "Secretary" },
+  { role: "Treasurer" },
+  { role: "Director at Large" },
+  { role: "Director at Large" },
+  { name: "Chris Davis", role: "Co-Founder", bio: "Army Guard veteran and firefighter/paramedic." },
+  { name: "Jessy Davis", role: "Co-Founder", bio: "Army Guard veteran, EMR and endurance athlete." },
 ]
 
-/** PLACEHOLDERS: add an href for each document once it is uploaded (e.g. a PDF in /public). */
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase()
+}
+
+/**
+ * Documents without an `href` show as "Coming soon" (not clickable). To publish one, put the PDF in
+ * /public/docs/ and set `href` (e.g. "/docs/determination-letter.pdf") and `status` to "View PDF".
+ */
 const documents: { label: string; status: string; href?: string }[] = [
-  { label: "IRS 501(c)(3) Determination Letter", status: "[PDF]" },
-  { label: "Form 990 & Annual Financials", status: "First filing 2027" },
-  { label: "Annual Impact Report", status: "Coming 2027" },
-  { label: "Bylaws & Conflict of Interest Policy", status: "[PDF]" },
-  { label: "Scholarship Policy & Selection Criteria", status: "[PDF]" },
+  { label: "IRS 501(c)(3) Determination Letter", status: "Coming soon" },
+  { label: "Form 990 & Annual Financials", status: "Coming soon" },
+  { label: "Annual Impact Report", status: "Coming soon" },
+  { label: "Bylaws & Conflict of Interest Policy", status: "Coming soon" },
+  { label: "Scholarship Policy & Selection Criteria", status: "Coming soon" },
   { label: "Donor Privacy Policy", status: "Read", href: "/privacy" },
 ]
 
@@ -124,7 +141,7 @@ const faqs = [
   },
   {
     q: "How are scholarship recipients chosen?",
-    a: "Applicants are reviewed against our written Scholarship Policy by the board's Program Impact Committee. [Add a one-line summary of the selection process.]",
+    a: "Applicants will be reviewed against a written Scholarship Policy approved by our board. Selection criteria will be announced before applications open; join our newsletter below to hear first.",
   },
   {
     q: "Can my company sponsor a trip?",
@@ -365,14 +382,27 @@ export default function ScholarshipFoundationPage() {
           <div className="flex flex-col gap-4 pt-2">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#35585f]">Thank you to our 2027 partners</p>
             <div className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
-              {partnerLogos.map((p, i) => (
-                <div
-                  key={i}
-                  className="flex h-20 items-center justify-center rounded-2xl border-2 border-dashed border-[#90B29A] text-sm text-[#35585f]"
-                >
-                  {p}
-                </div>
-              ))}
+              {partnerLogos.map((p, i) =>
+                p ? (
+                  <a
+                    key={p.name}
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-20 items-center justify-center rounded-2xl bg-white p-3 shadow-sm"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.logo} alt={p.name} className="max-h-full max-w-full object-contain" />
+                  </a>
+                ) : (
+                  <div
+                    key={`soon-${i}`}
+                    className="flex h-20 items-center justify-center rounded-2xl border-2 border-dashed border-[#90B29A] bg-white/60 text-sm font-bold uppercase tracking-wide text-[#35585f]"
+                  >
+                    Announcing Soon!
+                  </div>
+                ),
+              )}
             </div>
           </div>
         </div>
@@ -412,7 +442,7 @@ export default function ScholarshipFoundationPage() {
           <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
             {board.map((m, i) => (
               <div key={`${m.role}-${i}`} className="flex flex-col gap-3.5 rounded-3xl bg-white p-4 shadow-sm sm:p-5">
-                {m.photo ? (
+                {m.photo && m.name ? (
                   <Image
                     src={m.photo}
                     alt={m.name}
@@ -420,15 +450,23 @@ export default function ScholarshipFoundationPage() {
                     height={400}
                     className="aspect-square w-full rounded-2xl object-cover"
                   />
+                ) : m.name ? (
+                  <div
+                    aria-hidden="true"
+                    className="flex aspect-square w-full items-center justify-center rounded-2xl bg-[#e3ebe5] text-5xl font-extrabold text-at-dark-green sm:text-6xl"
+                  >
+                    {initials(m.name)}
+                  </div>
                 ) : (
-                  <div className="flex aspect-square w-full items-center justify-center rounded-2xl border-2 border-dashed border-[#90B29A] bg-[#e3ebe5] text-sm text-[#35585f]">
-                    [Headshot]
+                  <div aria-hidden="true" className="flex aspect-square w-full items-center justify-center rounded-2xl bg-[#e3ebe5]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/scholarshipfoundation/at-mark.svg" alt="" className="w-2/5 opacity-90" />
                   </div>
                 )}
                 <div>
-                  <p className="text-lg font-extrabold">{m.name}</p>
+                  <p className={`text-lg font-extrabold ${m.name ? "" : "text-[#1f6f77]"}`}>{m.name ?? "Announcing Soon!"}</p>
                   <p className="text-xs font-bold uppercase tracking-wide text-[#b4481a]">{m.role}</p>
-                  <p className="pt-2 text-sm leading-relaxed text-[#35585f]">{m.bio}</p>
+                  {m.bio && <p className="pt-2 text-sm leading-relaxed text-[#35585f]">{m.bio}</p>}
                 </div>
               </div>
             ))}
@@ -460,12 +498,16 @@ export default function ScholarshipFoundationPage() {
               Every director files an annual conflict-of-interest disclosure.
             </p>
           </div>
+          <div className="flex flex-col gap-3">
           <ul className="flex flex-col">
             {documents.map((d) => {
               const row = (
                 <>
                   <span>{d.label}</span>
-                  <span className="shrink-0 text-[#1f6f77]">{d.status} →</span>
+                  <span className={`shrink-0 ${d.href ? "text-[#1f6f77]" : "text-sm font-semibold text-[#6b8a80]"}`}>
+                    {d.status}
+                    {d.href ? " →" : ""}
+                  </span>
                 </>
               )
               const cls = "flex justify-between gap-4 border-b border-[#d6e2da] py-4 font-bold text-at-dark-green"
@@ -482,6 +524,11 @@ export default function ScholarshipFoundationPage() {
               )
             })}
           </ul>
+            <p className="text-sm text-[#35585f]">
+              We&rsquo;re a new foundation, so our first filings and reports are still ahead of us. Each one will be
+              posted here as soon as it&rsquo;s complete.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -491,19 +538,19 @@ export default function ScholarshipFoundationPage() {
           <div className="flex flex-wrap items-center gap-10 rounded-[2rem] bg-at-blue p-7 text-[#0c2a30] sm:p-12 lg:p-16">
             <div className="flex min-w-0 flex-[1.4_1_420px] flex-col gap-3.5">
               <Eyebrow className="text-[#0c2a30]">Need a scholarship?</Eyebrow>
-              <h2 className="text-3xl font-bold leading-tight text-[#0c2a30] sm:text-4xl">Apply for a fully funded adventure.</h2>
+              <h2 className="text-3xl font-bold leading-tight text-[#0c2a30] sm:text-4xl">Scholarships open once funding is in place.</h2>
               <p className="text-lg text-[#0c2a30]">
-                Open to adults 18+ (21+ for Couples) who fit one of our four cohorts. Recovery applicants need six
-                months of sobriety and references; Survivors applicants need a safe living situation. Applications for
-                2027 open [DATE].
+                They&rsquo;ll be open to adults 18+ (21+ for Couples) who fit one of our four cohorts. We&rsquo;ll
+                open applications as soon as donations fund the first seats; the date is still to be announced. Join
+                our newsletter to be the first to know.
               </p>
             </div>
-            <Link
-              href="/apply"
+            <a
+              href="#newsletter"
               className="rounded-full bg-at-dark-green px-8 py-4 text-sm font-bold uppercase tracking-wide text-white hover:bg-at-dark-green/90"
             >
-              Start an application
-            </Link>
+              Get notified
+            </a>
           </div>
         </div>
       </section>
@@ -529,7 +576,7 @@ export default function ScholarshipFoundationPage() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="py-16" style={{ backgroundColor: SAGE }}>
+      <section id="newsletter" className="scroll-mt-20 py-16" style={{ backgroundColor: SAGE }}>
         <div className={`${container} grid items-center gap-8 lg:grid-cols-2`}>
           <div>
             <h2 className="text-3xl font-bold text-at-dark-green sm:text-4xl">Follow the adventure.</h2>
@@ -544,7 +591,7 @@ export default function ScholarshipFoundationPage() {
         <div className={`${container} flex flex-col gap-2`}>
           <p className="text-base font-bold text-white">Adventure Therapy Scholarship Foundation</p>
           <p className="text-[#b9cfc0]">An Arkansas nonprofit corporation and 501(c)(3) public charity · EIN {FOUNDATION_EIN}</p>
-          <p className="text-[#b9cfc0]">848 Lynn Drive, Pea Ridge, AR 72751 · Female- and veteran-founded.</p>
+          <p className="text-[#b9cfc0]">{FOUNDATION_MAILING_ADDRESS.street}, {FOUNDATION_MAILING_ADDRESS.cityStateZip} · Female- and veteran-founded.</p>
           <p className="pt-2 text-xs text-[#b9cfc0]">
             Contributions are tax-deductible to the extent allowed by law. No goods or services are provided in
             exchange for donations unless stated on your receipt.
