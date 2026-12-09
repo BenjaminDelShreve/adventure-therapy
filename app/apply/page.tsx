@@ -60,7 +60,6 @@ export default function ApplyPage() {
     couplesCounseling: "",
     // Section 6: Logistics
     ableToCommit: "",
-    financialAssistance: "",
     dietaryAccessibility: "",
     // Section 7: Values
     alignedWithValues: "",
@@ -75,25 +74,32 @@ export default function ApplyPage() {
   const [submitting, setSubmitting] = useState(false)
   const sentToSheet = useRef(false)
 
-  // Save a copy to the applications Google Sheet first, then let the form
-  // continue to the email service and the thank-you page as before. If the
-  // sheet is slow or down, the applicant still gets through.
+  // Save the application to the Google Sheet (the sheet emails Jessy and
+  // Chris a short alert). If the sheet isn't set up or can't be reached,
+  // fall back to the old full-content email so no application is lost.
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     if (sentToSheet.current) return
     e.preventDefault()
     const form = e.currentTarget
     setSubmitting(true)
+    let saved = false
     try {
-      await fetch("/api/apply", {
+      const res = await fetch("/api/apply", {
         method: "POST",
         body: new FormData(form),
         signal: AbortSignal.timeout(12_000),
       })
+      const result = (await res.json().catch(() => null)) as { ok?: boolean } | null
+      saved = res.ok && result?.ok === true
     } catch {
-      // Ignore: the email copy below still goes out.
+      saved = false
     }
     sentToSheet.current = true
-    form.submit()
+    if (saved) {
+      window.location.assign("/thank-you")
+    } else {
+      form.submit()
+    }
   }
   const [useDateOfBirth, setUseDateOfBirth] = useState(false)
 
@@ -891,42 +897,6 @@ export default function ApplyPage() {
                   </RadioGroup>
                   {formData.ableToCommit && <input type="hidden" name="able_to_commit" value={formData.ableToCommit} />}
                   {errors.ableToCommit && <p className="mt-1 text-sm text-destructive">{errors.ableToCommit}</p>}
-                </div>
-
-                <div>
-                  <Label>
-                    Do you anticipate needing financial assistance or a full scholarship to participate?{" "}
-                    <span className="text-destructive">*</span>
-                  </Label>
-                  <RadioGroup
-                    value={formData.financialAssistance}
-                    onValueChange={(value) => updateField("financialAssistance", value)}
-                    name="financial_assistance"
-                    className="mt-2"
-                  >
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="yes" id="financial-yes" name="financial_assistance" />
-                      <Label htmlFor="financial-yes" className="font-normal cursor-pointer">
-                        Yes
-                      </Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="partial" id="financial-partial" name="financial_assistance" />
-                      <Label htmlFor="financial-partial" className="font-normal cursor-pointer">
-                        Partial assistance
-                      </Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="no" id="financial-no" name="financial_assistance" />
-                      <Label htmlFor="financial-no" className="font-normal cursor-pointer">
-                        No
-                      </Label>
-                    </div>
-                  </RadioGroup>
-                  {formData.financialAssistance && <input type="hidden" name="financial_assistance" value={formData.financialAssistance} />}
-                  {errors.financialAssistance && (
-                    <p className="mt-1 text-sm text-destructive">{errors.financialAssistance}</p>
-                  )}
                 </div>
 
                 <div>
