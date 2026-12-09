@@ -18,7 +18,7 @@ export function WhatIsAdventureTherapy() {
                 We curate worry-free adventures that blend outdoor exploration, physical activity, holistic wellness
                 practices, and guided conversations—creating space for healing, growth, and belonging. By combining
                 nature's proven impact on mental health with the strength of human connection, we empower veterans,
-                couples, and those in recovery to build healthier lives, cultivate resilience, and rediscover joy.
+                couples, survivors of domestic violence, and those in recovery to build healthier lives, cultivate resilience, and rediscover joy.
               </p>
               <p>
                 Our purpose is simple yet profound: to turn struggle into strength, and to help every participant return
