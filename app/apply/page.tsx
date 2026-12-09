@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState, type FormEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -72,6 +72,29 @@ export default function ApplyPage() {
   })
 
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [submitting, setSubmitting] = useState(false)
+  const sentToSheet = useRef(false)
+
+  // Save a copy to the applications Google Sheet first, then let the form
+  // continue to the email service and the thank-you page as before. If the
+  // sheet is slow or down, the applicant still gets through.
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    if (sentToSheet.current) return
+    e.preventDefault()
+    const form = e.currentTarget
+    setSubmitting(true)
+    try {
+      await fetch("/api/apply", {
+        method: "POST",
+        body: new FormData(form),
+        signal: AbortSignal.timeout(12_000),
+      })
+    } catch {
+      // Ignore: the email copy below still goes out.
+    }
+    sentToSheet.current = true
+    form.submit()
+  }
   const [useDateOfBirth, setUseDateOfBirth] = useState(false)
 
   const validateEmail = (email: string) => {
@@ -139,6 +162,7 @@ export default function ApplyPage() {
             <form
               action="https://formsubmit.co/chris@adventuretherapy.co"
               method="POST"
+              onSubmit={handleSubmit}
               className="mt-12 space-y-12"
             >
               <input type="hidden" name="_captcha" value="false" />
@@ -1031,9 +1055,10 @@ export default function ApplyPage() {
               <div className="pt-8">
                 <button
                   type="submit"
-                  className="w-full bg-at-orange text-at-dark-green hover:bg-at-orange/90 shadow-lg border-2 border-at-orange font-semibold h-11 px-8 rounded-md text-base"
+                  disabled={submitting}
+                  className="w-full disabled:opacity-70 bg-at-orange text-at-dark-green hover:bg-at-orange/90 shadow-lg border-2 border-at-orange font-semibold h-11 px-8 rounded-md text-base"
                 >
-                  Submit Application
+                  {submitting ? "Submitting…" : "Submit Application"}
                 </button>
               </div>
             </form>
