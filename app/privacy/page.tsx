@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight text-at-dark-green sm:text-5xl">
             Your information, protected
           </h1>
-          <p className="mt-4 text-sm font-semibold text-foreground/70">Effective date: January 1, 2025</p>
+          <p className="mt-4 text-sm font-semibold text-foreground/70">Effective date: August 17, 2026</p>
           <div className="mt-8 rounded-lg border-l-4 border-at-orange bg-muted p-6">
             <p className="text-lg font-semibold leading-relaxed text-at-dark-green">
               We do not sell, rent, or trade your personal information, and we never share donor or applicant lists
