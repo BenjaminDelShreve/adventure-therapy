@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Hero } from "@/components/hero"
 import { WhatIsAdventureTherapy } from "@/components/what-is-adventure-therapy"
 import { WhoItsFor } from "@/components/who-its-for"
@@ -6,6 +7,10 @@ import { AdventureExample } from "@/components/adventure-example"
 import { OurApproach } from "@/components/our-approach"
 import { CallToAction } from "@/components/call-to-action"
 import { SupportFoundation } from "@/components/support-foundation"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+}
 
 export default function Home() {
   return (

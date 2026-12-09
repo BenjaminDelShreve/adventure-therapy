@@ -4,6 +4,7 @@ import { Open_Sans } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { SITE_URL } from "@/lib/site"
 import "./globals.css"
 
 const openSans = Open_Sans({
@@ -12,14 +13,11 @@ const openSans = Open_Sans({
   display: "swap",
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://adventure-therapy.vercel.app')
-
 /** Canonical OG/Twitter preview image (absolute URL for social crawlers). */
-const ogImageUrl = "https://adventuretherapy.co/images/logo-color.png"
+const ogImageUrl = `${SITE_URL}/images/logo-color.png`
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: "Adventure Therapy | Healing Through Nature",
   description:
     "Evidence-based outdoor therapy programs combining wilderness experiences with professional mental health support.",
@@ -28,6 +26,7 @@ export const metadata: Metadata = {
     description:
       "Evidence-based outdoor therapy programs combining wilderness experiences with professional mental health support.",
     type: "website",
+    siteName: "Adventure Therapy",
     images: [
       {
         url: ogImageUrl,

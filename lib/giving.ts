@@ -23,9 +23,9 @@ export const FOUNDATION_EIN = "42-4495101"
 
 /**
  * Mailing address for checks to the Foundation, shown on /scholarshipfoundation.
- * Currently a home address: swap in the PO box here once it exists (one place, both spots update).
+ * Change it here and both spots on the page update.
  */
 export const FOUNDATION_MAILING_ADDRESS = {
-  street: "848 Lynn Drive",
+  street: "P.O. Box 82",
   cityStateZip: "Pea Ridge, AR 72751",
 }
