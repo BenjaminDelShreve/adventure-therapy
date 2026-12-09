@@ -37,7 +37,6 @@ export const APPLICATION_FIELDS: ReadonlyArray<readonly [formName: string, colum
   ["both_partners_willing", "Both Partners Willing"],
   ["couples_counseling", "Couples Counseling"],
   ["able_to_commit", "Able to Commit"],
-  ["financial_assistance", "Financial Assistance"],
   ["dietary_accessibility", "Dietary / Accessibility Needs"],
   ["aligned_with_values", "Aligned with Values"],
   ["anything_else", "Anything Else"],

@@ -21,7 +21,7 @@ const SHEET_NAME = 'Applications';
 //    const NOTIFY_EMAILS = ['jessy@adventuretherapy.co'];
 //    The alert holds only the applicant's name, program and a link to the
 //    sheet, never their answers.
-const NOTIFY_EMAILS = [];
+const NOTIFY_EMAILS = ['jessy@adventuretherapy.co', 'chris@adventuretherapy.co'];
 
 const TIME_ZONE = 'America/Chicago';
 

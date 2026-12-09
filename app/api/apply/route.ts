@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { APPLICATION_FIELDS, IGNORED_FIELDS } from "@/lib/application-fields"
 
 /**
- * Receives a copy of each /apply submission and adds it as a row in the
+ * Receives each /apply submission and adds it as a row in the
  * applications Google Sheet, through the Apps Script web app in
  * integrations/google-sheets/Code.gs.
  *
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
   const url = process.env.GOOGLE_SHEETS_WEBHOOK_URL
   const secret = process.env.GOOGLE_SHEETS_WEBHOOK_SECRET
   if (!url || !secret) {
-    // Not set up yet: the email copy still goes out, so don't block the applicant.
+    // Not set up yet: the form falls back to the FormSubmit email.
     return NextResponse.json({ ok: false, reason: "not-configured" }, { status: 200 })
   }
 
